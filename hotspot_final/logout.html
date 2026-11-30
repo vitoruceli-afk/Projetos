@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="theme-color" content="#0057a8">
+    <title>Wi-Fi FAESA - Desconectado</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        function openLogin() {
+            if (window.name != 'hotspot_logout') return true;
+            open('$(link-login)', '_blank', '');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+<body>
+<div class="layout">
+    <main class="panel" style="justify-content:center">
+        <div class="card" style="margin-top:0">
+            <img class="logo" src="logo.png" alt="FAESA Centro Universitário">
+            <h1>Você saiu da rede</h1>
+            <p class="hint">Sua sessão foi encerrada com sucesso.</p>
+
+            <ul class="info-list">
+                <li><span>Usuário</span><span>$(username)</span></li>
+                <li><span>Endereço IP</span><span>$(ip)</span></li>
+                <li><span>Endereço MAC</span><span>$(mac)</span></li>
+                <li><span>Tempo de sessão</span><span>$(uptime)</span></li>
+                $(if session-time-left)
+                <li><span>Tempo restante</span><span>$(session-time-left)</span></li>
+                $(endif)
+                <li><span>Enviado / recebido</span><span>$(bytes-in-nice) / $(bytes-out-nice)</span></li>
+            </ul>
+
+            <form action="$(link-login)" name="login" onsubmit="return openLogin()">
+                <button type="submit" class="btn">Entrar novamente</button>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

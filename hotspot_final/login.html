@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0057a8">
+    <title>Wi-Fi FAESA - Acesso</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+$(if chap-id)
+<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+    <input type="hidden" name="username">
+    <input type="hidden" name="password">
+    <input type="hidden" name="dst" value="$(link-orig)">
+</form>
+<script src="md5.js"></script>
+<script>
+    function doLogin() {
+        document.sendin.username.value = document.login.username.value;
+        document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+        document.sendin.submit();
+        return false;
+    }
+</script>
+$(endif)
+
+<div class="layout">
+
+    <!-- Painel da marca (faixa azul no celular / metade esquerda no desktop) -->
+    <aside class="brand">
+        <div class="brand-inner">
+            <svg class="wifi" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            <h2>Wi-Fi FAESA</h2>
+            <p>Rede sem fio para alunos, professores e colaboradores.</p>
+            <ol class="steps">
+                <li>Use o mesmo usuário da rede (computadores dos laboratórios).</li>
+                <li>Digite no formato <strong>nome.sobrenome</strong>.</li>
+                <li>Após entrar, você será levado à página que tentou abrir.</li>
+            </ol>
+        </div>
+    </aside>
+
+    <!-- Painel do formulário -->
+    <main class="panel">
+        <div class="card">
+            <img class="logo" src="logo.png" alt="FAESA Centro Universitário">
+
+            <h1>Acesse a internet</h1>
+            <p class="hint">Entre com seu usuário e senha de rede.<br>Exemplo: <code>nome.sobrenome</code></p>
+
+            $(if error)
+            <div class="alert" role="alert">$(error)</div>
+            $(endif)
+
+            <form name="login" action="$(link-login-only)" method="post" $(if chap-id)onsubmit="return doLogin()"$(endif) class="$(if error)has-error$(endif)">
+                <input type="hidden" name="dst" value="$(link-orig)">
+
+                <div class="field">
+                    <label for="username">Usuário</label>
+                    <div class="input-wrap">
+                        <img class="ico" src="img/user.svg" alt="">
+                        <input id="username" name="username" type="text" value="$(username)"
+                               placeholder="nome.sobrenome" autocomplete="username"
+                               autocapitalize="none" autocorrect="off" spellcheck="false" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Senha</label>
+                    <div class="input-wrap">
+                        <img class="ico" src="img/password.svg" alt="">
+                        <input id="password" name="password" type="password" placeholder="Sua senha de rede"
+                               autocomplete="current-password" required>
+                        <button type="button" class="toggle-pass" id="togglePass" aria-label="Mostrar senha">Mostrar</button>
+                    </div>
+                    <span class="caps" id="capsWarn">Caps Lock está ativado</span>
+                </div>
+
+                <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+            </form>
+
+            $(if trial == 'yes')
+            <p class="help">Visitante? <a href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Use o acesso gratuito</a>.</p>
+            $(endif)
+
+            <p class="help">Esqueceu a senha ou não consegue entrar?<br>Procure o suporte de TI.</p>
+        </div>
+
+        <p class="footer">FAESA Centro Universitário &middot; Uso sujeito à política de uso da rede</p>
+    </main>
+</div>
+
+<script>
+(function () {
+    var pass = document.getElementById('password');
+    var user = document.getElementById('username');
+    var toggle = document.getElementById('togglePass');
+    var caps = document.getElementById('capsWarn');
+    var form = document.login;
+    var btn = document.getElementById('btnEntrar');
+
+    // foco automático: no usuário, ou na senha se o usuário já veio preenchido (ex.: erro de senha)
+    if (user.value) { pass.focus(); } else { user.focus(); }
+
+    toggle.onclick = function () {
+        var show = pass.type === 'password';
+        pass.type = show ? 'text' : 'password';
+        toggle.textContent = show ? 'Ocultar' : 'Mostrar';
+        toggle.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+        pass.focus();
+    };
+
+    function checkCaps(e) {
+        if (e.getModifierState) caps.className = e.getModifierState('CapsLock') ? 'caps on' : 'caps';
+    }
+    pass.addEventListener('keyup', checkCaps);
+    pass.addEventListener('keydown', checkCaps);
+
+    // remove espaços acidentais e evita duplo clique
+    form.addEventListener('submit', function () {
+        user.value = user.value.replace(/\s+/g, '');
+        btn.disabled = true;
+        btn.textContent = 'Conectando...';
+    }, true);
+
+    // vídeo de fundo só no desktop (evita baixar 3 MB no celular)
+    if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
+        var v = document.createElement('video');
+        v.src = 'media/ti.mp4';
+        v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', '');
+        document.querySelector('.brand').insertBefore(v, document.querySelector('.brand-inner'));
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+})();
+</script>
+</body>
+</html>

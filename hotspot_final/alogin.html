@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="2; url=$(link-redirect)">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="theme-color" content="#0057a8">
+    <title>Wi-Fi FAESA - Conectado</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        function startClock() {
+            setTimeout(function () { location.href = unescape('$(link-redirect-esc)'); }, 1200);
+        }
+    </script>
+</head>
+<body onload="startClock()">
+<div class="layout">
+    <main class="panel" style="justify-content:center">
+        <div class="card" style="margin-top:0;text-align:center">
+            <span class="badge-ok">&#10003;</span>
+            <h1>Você está conectado!</h1>
+            <p class="hint">Olá, <strong>$(username)</strong>. Redirecionando...</p>
+            <div class="spinner"></div>
+            <p class="help">Se nada acontecer, <a href="$(link-redirect)">clique aqui para continuar</a>.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Mensagens de erro do hotspot traduzidas para pt-BR.
+# Variáveis úteis: $(error-orig), $(ip), $(username)
+
+internal-error = erro interno ($(error-orig))
+config-error = erro de configuração ($(error-orig))
+not-logged-in = você não está conectado (ip $(ip))
+ippool-empty = não há endereços IP disponíveis no momento. Tente novamente em alguns minutos
+shutting-down = o serviço de Wi-Fi está sendo reiniciado. Tente novamente em instantes
+user-session-limit = o usuário $(username) já atingiu o limite de dispositivos conectados
+license-session-limit = limite de sessões atingido ($(error-orig))
+wrong-mac-username = usuário inválido ($(username)): este endereço MAC não pertence a você
+chap-missing = o navegador não enviou a resposta de autenticação. Tente novamente com o JavaScript ativado
+invalid-username = usuário ou senha incorretos
+invalid-mac = o usuário $(username) não pode entrar a partir deste dispositivo
+uptime-limit = o usuário $(username) atingiu o limite de tempo de conexão
+traffic-limit = o usuário $(username) atingiu o limite de tráfego
+radius-timeout = o servidor de autenticação não está respondendo. Tente novamente em instantes
+auth-in-progress = autenticação em andamento, aguarde alguns segundos
+radius-reply = $(error-orig)

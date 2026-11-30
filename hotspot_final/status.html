@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+$(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+$(endif)
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="theme-color" content="#0057a8">
+    <title>Wi-Fi FAESA - Status</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+$(if advert-pending == 'yes')
+        var popup = '';
+        function focusAdvert() { if (window.focus) popup.focus(); }
+        function openAdvert() {
+            popup = open('$(link-advert)', 'hotspot_advert', '');
+            setTimeout(focusAdvert, 1000);
+        }
+$(endif)
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=320,height=420');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+<body $(if advert-pending == 'yes')onload="openAdvert()"$(endif)>
+<div class="layout">
+    <main class="panel" style="justify-content:center">
+        <div class="card" style="margin-top:0">
+            <img class="logo" src="logo.png" alt="FAESA Centro Universitário">
+            $(if login-by == 'trial')
+            <h1>Olá, visitante!</h1>
+            $(elif login-by != 'mac')
+            <h1>Olá, $(username)!</h1>
+            $(endif)
+            <p class="hint">Você está conectado à rede Wi-Fi FAESA.</p>
+
+            <form action="$(link-logout)" name="logout" onsubmit="return openLogout()">
+                <ul class="info-list">
+                    <li><span>Endereço IP</span><span>$(ip)</span></li>
+                    <li><span>Enviado / recebido</span><span>$(bytes-in-nice) / $(bytes-out-nice)</span></li>
+                $(if session-time-left)
+                    <li><span>Conectado / restante</span><span>$(uptime) / $(session-time-left)</span></li>
+                $(else)
+                    <li><span>Tempo conectado</span><span>$(uptime)</span></li>
+                $(endif)
+                $(if blocked == 'yes')
+                    <li><span>Status</span><span><a href="$(link-advert)" target="hotspot_advert">Visualize o aviso</a></span></li>
+                $(elif refresh-timeout)
+                    <li><span>Atualiza em</span><span>$(refresh-timeout)</span></li>
+                $(endif)
+                </ul>
+                $(if login-by-mac != 'yes')
+                <button type="submit" class="btn btn-sec">Desconectar</button>
+                $(endif)
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
